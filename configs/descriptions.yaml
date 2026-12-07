@@ -1,0 +1,11 @@
+# Paraphrased task descriptions. Run on the GPU box with the default HF backend,
+# or point `backend: openai` at any OpenAI-compatible endpoint.
+backend: hf
+model: Qwen/Qwen2.5-7B-Instruct
+n_paraphrases: 10        # generated per task, on top of the canonical description
+n_eval_paraphrases: 3    # held back: never sampled during training
+temperature: 0.9
+max_new_tokens: 1200
+max_attempts: 3
+seed: 0
+data_dir: data

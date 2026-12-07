@@ -1,0 +1,46 @@
+# Phase 1: task suite built from Super-NaturalInstructions (English -> English).
+model:
+  base_model: Qwen/Qwen2.5-0.5B-Instruct
+  fallback_model: HuggingFaceTB/SmolLM2-360M-Instruct
+  max_seq_len: 512
+
+seed: 0
+data_dir: data
+
+n_train_tasks: 150
+n_heldout_in_family: 18
+max_per_category_train: 8
+
+# Entire SNI categories held out from training -> "hard held-out" (out-of-family) split.
+hard_heldout_categories:
+  - Word Analogy
+  - Cause Effect Classification
+  - Dialogue Act Recognition
+  - Irony Detection
+  - Stance Detection
+  - Coherence Classification
+  - Number Conversion
+  - Spam Classification
+max_per_hard_category: 2
+
+# Never used: open-ended generation where ROUGE-L is a poor proxy, or non-English output.
+excluded_categories:
+  - Question Generation
+  - Story Composition
+  - Dialogue Generation
+  - Wrong Candidate Generation
+  - Explanation
+  - Poem Generation
+  - Sentence Composition
+  - Translation
+  - Misc.
+
+max_train_examples: 500
+n_eval_examples: 100
+min_train_examples: 200
+
+max_median_input_chars: 1200
+max_p95_output_chars: 160
+max_classes: 12
+class_coverage: 0.97
+download_workers: 8

@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+/data/*
+!/data/tasks.jsonl
+!/data/split_report.json
+/outputs/
+/runs/
+wandb/
+*.safetensors
+node_modules/
+.next/
+.env
